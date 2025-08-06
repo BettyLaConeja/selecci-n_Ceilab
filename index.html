@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego de Selección</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 40px;
+            background-color: #f0f8ff;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        .option-button {
+            display: block;
+            width: 300px;
+            margin: 15px auto;
+            padding: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .option-button:hover {
+            background-color: #45a049;
+        }
+
+        .counter {
+            margin-top: 5px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .action-button {
+            margin: 20px 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #verificar {
+            background-color: #007BFF;
+            color: white;
+        }
+
+        #reiniciar {
+            background-color: #FF5722;
+            color: white;
+        }
+
+        #resultado {
+            margin-top: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>¿Cuál tema te interesa más?</h1>
+
+    <button class="option-button" onclick="sumar('opcion1')">
+        Detector de caídas de tensión con Microbit
+        <div class="counter" id="opcion1">0 selecciones</div>
+    </button>
+
+    <button class="option-button" onclick="sumar('opcion2')">
+        Uso responsable de la energía
+        <div class="counter" id="opcion2">0 selecciones</div>
+    </button>
+
+    <button class="option-button" onclick="sumar('opcion3')">
+        Uso de sensores para detectar caídas de tensión
+        <div class="counter" id="opcion3">0 selecciones</div>
+    </button>
+
+    <button class="action-button" id="verificar" onclick="verificar()">Verificar</button>
+    <button class="action-button" id="reiniciar" onclick="reiniciar()">Reiniciar</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        // Diccionario para guardar el conteo de cada opción
+        const contadores = {
+            opcion1: 0,
+            opcion2: 0,
+            opcion3: 0
+        };
+
+        // Función para aumentar el conteo
+        function sumar(opcion) {
+            contadores[opcion]++;
+            document.getElementById(opcion).innerText = contadores[opcion] + ' selecciones';
+        }
+
+        // Función para verificar cuál tiene más votos
+        function verificar() {
+            const max = Math.max(contadores.opcion1, contadores.opcion2, contadores.opcion3);
+            let mensaje = '';
+
+            if (max === 0) {
+                mensaje = 'Aún no se ha seleccionado ninguna opción.';
+            } else {
+                const opcionesGanadoras = [];
+                for (let key in contadores) {
+                    if (contadores[key] === max) {
+                        if (key === 'opcion1') opcionesGanadoras.push("Detector de caídas de tensión con Microbit");
+                        if (key === 'opcion2') opcionesGanadoras.push("Uso responsable de la energía");
+                        if (key === 'opcion3') opcionesGanadoras.push("Uso de sensores para detectar caídas de tensión");
+                    }
+                }
+                mensaje = 'Opción/es más seleccionada/s: ' + opcionesGanadoras.join(', ') + ' (' + max + ' votos)';
+            }
+
+            document.getElementById('resultado').innerText = mensaje;
+        }
+
+        // Función para reiniciar el juego
+        function reiniciar() {
+            for (let key in contadores) {
+                contadores[key] = 0;
+                document.getElementById(key).innerText = '0 selecciones';
+            }
+            document.getElementById('resultado').innerText = '';
+        }
+    </script>
+
+</body>
+</html>
